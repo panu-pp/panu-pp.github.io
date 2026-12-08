@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2b2438">
+<title>Panupong Pongsaswat Portfolio</title>
+<meta name="claude:search" content="Portfolio site of Panupong Pongsaswat, game designer and pixel artist. Shows the board games Bear Scout, Little Forest and The Ring, the digital games Animal Express, Dash Dash World and Survival Chick, and a gallery of 87 pixel art pieces that open large. On a rice paper ground with violet ink and red buttons, it opens on an isometric pixel shrine whose tile floor can be tapped. Includes skills, certificates and contact links.">
+<meta name="description" content="Game designer and pixel artist. Board games, Unity games and pixel art, including Bear Scout, a Eureka Season 4 final round nominee.">
+<meta property="og:title" content="Panupong Pongsaswat, game designer and pixel artist">
+<meta property="og:description" content="Board games, Unity games and pixel art.">
+<link rel="icon" href="img/sign.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&family=Jersey+15&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a personal site: playful, made by hand
+   IDEA   the designer's own pixel shrine stands on a tile board that fills the first screen
+   PICTURE the shrine GIF, its floor continued by canvas at the same pixel size; tiles flip when touched
+   COLOUR rice paper 60, violet ink 30, pillar red 10 and only on things to press; the art brings the rest
+   TYPE   Jersey 15 + Anuphan (Latin and Thai)
+   LAYOUT name in the open sky top left, shrine right; on a phone name, then shrine */
+:root{color-scheme:light;--paper:#f5f0e6;--fold:#e9e1d1;--ink:#2b2438;--line:#c9bfae;--red:#c4201d;--soft:#5f566c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Anuphan,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:"Jersey 15",Anuphan,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(56px,7.4vw,100px);line-height:.9}
+h2{font-size:clamp(46px,5vw,68px)}
+h3{font-size:36px}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,video:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{max-width:1200px;margin:auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.px{image-rendering:pixelated}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;line-height:1.3}
+.btn:hover{background:var(--ink)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.line:hover{background:#fff;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.ic{width:20px;height:20px;flex:none}
+
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);padding:0 max(5vw,16px)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+header nav{display:flex;gap:22px}
+header nav a{white-space:nowrap}
+header nav a:hover{text-decoration:underline}
+.logo{gap:8px;font:400 26px/1 "Jersey 15",sans-serif}
+.logo img{width:40px;height:40px}
+
+.hero{position:relative;background:var(--paper);overflow:hidden;padding:0 max(5vw,16px)}
+.hero canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
+.hero .in{position:relative;min-height:min(740px,calc(100svh - 56px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);align-items:end}
+.say{align-self:start;padding-top:clamp(32px,7vh,72px);display:grid;gap:20px;justify-items:start}
+.say p{font-size:19px;max-width:34ch}
+#shrine{width:100%;aspect-ratio:1}
+
+.bear,#about{background:var(--fold)}
+.bear .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:end}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,20px);margin:36px 0 44px}
+.cards img{width:100%;border-radius:10px}
+.cards figure{margin:0}
+.cards figcaption{margin-top:10px;font-size:15px;line-height:1.45}
+.cards b{display:block;font-size:17px}
+.award{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:center}
+.award>div{display:grid;gap:18px;justify-items:start}
+.award img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:32px}
+.game{display:grid;gap:14px;align-content:start;justify-items:start}
+.game>.zoom img,.game>video,.pic img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.game h3{margin-top:6px}
+.zoom{display:block;width:100%;cursor:zoom-in}
+.cards .zoom{border-radius:10px}
+.certs{align-items:center}
+.cert{display:inline-flex;align-items:center;min-height:40px;font-weight:500}
+.cert:hover{color:var(--red)}
+.pic{position:relative;display:block;width:100%}
+.pic span{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-weight:700;padding:8px 14px}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;font-size:16px}
+dt{font-weight:700}
+dd{margin:0}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .btn:hover{background:var(--paper);color:var(--ink)}
+.lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:center;margin-top:32px}
+.lead img{width:100%;aspect-ratio:16/9}
+.lead>div{display:grid;gap:16px;justify-items:start}
+
+.art{background:var(--paper)}
+.hint{margin-top:10px}
+.set{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin:40px 0 12px}
+.wall{display:grid;align-items:start;gap:10px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.five{--n:5;gap:18px 12px}.ten{--n:10}.nine{--n:9}.seven{--n:7}
+.wall button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
+.wall button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wall button:hover img{outline:3px solid var(--ink)}
+.wall img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--fold)}
+.ten img,#view img.grey{background:#bfbfbf}
+.wall span{display:block;margin-top:6px;font-size:15px;line-height:1.35;font-weight:500}
+#view{width:min(94vw,620px);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:var(--ink);color:var(--paper)}
+#view::backdrop{background:#000000b8}
+#view img{width:100%;height:auto;max-height:calc(100dvh - 150px);aspect-ratio:1;object-fit:contain;background:var(--paper)}
+#view.wide{width:min(94vw,1100px)}
+#view.photo img{aspect-ratio:auto;object-fit:contain;image-rendering:auto;background:none}
+#view p{padding:12px 16px 4px;font-weight:700;min-height:44px}
+#view div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:8px 16px 16px}
+#view button{min-height:44px;border:0;background:var(--paper);color:var(--ink);font:700 16px Anuphan,sans-serif;cursor:pointer}
+#view button:hover{background:var(--red);color:#fff}
+#view button:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px}
+.about>div{display:grid;gap:18px;align-content:start}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.sk h3{font-size:28px;margin-bottom:8px}
+.sk ul{list-style:none;margin:0;padding:0;font-size:16px}
+.sk li{padding:5px 0;border-top:2px solid var(--line)}
+.sk small{display:block;font-size:14px;color:var(--soft)}
+
+footer{background:var(--ink);color:var(--paper)}
+footer .in{display:grid;gap:28px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.ways h3{font-size:28px;margin-bottom:6px}
+.ways a{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;text-decoration:none;overflow-wrap:anywhere}
+.ways a:hover{text-decoration:underline}
+.fine{font-size:14px;max-width:none;border-top:2px solid #ffffff55;padding-top:16px}
+
+@media(max-width:900px){
+ .hero .in{grid-template-columns:minmax(0,1fr) minmax(0,50vw)}
+ .award,.lead{grid-template-columns:minmax(0,1fr)}
+ .two{gap:40px 28px}
+ .about{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ header .in{gap:8px}
+ header nav{gap:14px;font-size:15px}
+ .logo span{display:none}
+ .hero .in{grid-template-columns:minmax(0,1fr);min-height:0}
+ .say{padding:28px 0 20px;gap:14px}
+ .sk{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sk div:last-child{grid-column:1/-1}
+ .sk div:last-child ul{columns:2;column-gap:28px}
+ .sk li{break-inside:avoid}
+ .say p{font-size:17px}
+ #shrine{width:min(100%,420px);margin:auto}
+ .bear .top,.award,.two,.lead,.ways{grid-template-columns:minmax(0,1fr)}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ .five{--n:2}.ten{--n:5}.nine{--n:3}.seven{--n:4}
+ .odd button:first-child{grid-column:span 2}
+ .seven button:nth-child(-n+2){grid-column:span 2;grid-row:span 2}
+ .wall.ten,.wall.seven{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ig" viewBox="0 0 256 256"><path fill="currentColor" d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol>
+<symbol id="mail" viewBox="0 0 256 256"><path fill="currentColor" d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+</svg>
+
+<header><div class="in">
+ <a class="logo" href="#top" aria-label="Back to top"><img class="px" src="img/sign.png" alt=""><span>Panupong P.</span></a>
+ <nav aria-label="Sections"><a href="#board">Board</a><a href="#digital">Digital</a><a href="#pixel">Pixels</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><canvas id="floor" aria-hidden="true"></canvas><div class="in">
+ <div class="say">
+  <h1>Panupong Pongsaswat</h1>
+  <p>Game designer and pixel artist. I make board games, build games in Unity, and draw pixels as “The Tale”.</p>
+  <div class="row"><a class="btn" href="#board">See the games</a></div>
+ </div>
+ <img id="shrine" class="px" src="img/px-shrine-hero.gif" width="500" height="500" alt="Animated pixel art of a shrine with red pillars, a turquoise roof and a swing, standing on an isometric tile floor">
+</div></section>
+
+<section class="band bear" id="board"><div class="in">
+ <div class="top">
+  <h2>Bear Scout</h2>
+  <p>A hidden-role board game for 3 to 5 players. The troop explores a forest map card by card, shares what it finds, and tries to locate the beehives. Not every scout is a bear.<br><span lang="th">ลูกเสือ หมี ผึ้ง ป่วน</span></p>
+ </div>
+ <div class="cards">
+  <figure><a class="zoom" href="img/bs-cover.jpg" data-pop="cards"><img src="img/bs-cover.jpg" alt="Bear Scout role card back: a torn poster nailed to a tree"></a><figcaption><b>Role card</b>Dealt in secret at the start.</figcaption></figure>
+  <figure><a class="zoom" href="img/bs-bear.jpg" data-pop="cards"><img src="img/bs-bear.jpg" alt="Bear role card"></a><figcaption><b>Bear</b>Pools clues and leads the troop to the hives.</figcaption></figure>
+  <figure><a class="zoom" href="img/bs-bee.jpg" data-pop="cards"><img src="img/bs-bee.jpg" alt="Bee role card: a bee wearing a bear hat"></a><figcaption><b>Bee</b>Wears a bear hat, lies, and must not be caught.</figcaption></figure>
+  <figure><a class="zoom" href="img/bs-panda.jpg" data-pop="cards"><img src="img/bs-panda.jpg" alt="Panda role card"></a><figcaption><b>Panda</b>Joins at 4 players and wins alone.</figcaption></figure>
+ </div>
+ <div class="award">
+  <a class="zoom" href="img/eureka-final.jpg" data-pop="photos"><img src="img/eureka-final.jpg" loading="lazy" alt="On stage in front of a screen reading Final Round, Nominee, Eureka Season 4"></a>
+  <div>
+   <h3>Final round nominee, Eureka Season 4</h3>
+   <p>Bear Scout was presented on the main stage in the final round of the Eureka Board Game Awards, at CMON Expo Thailand, November 2024.</p>
+   <dl><dt>My role</dt><dd>Game design</dd><dt>Art</dt><dd>pawoooooooooooo</dd></dl>
+   <div class="row"><a class="btn" href="https://www.facebook.com/share/p/1HMxUBwzAH/" target="_blank" rel="noopener">Read the Eureka post</a></div>
+   <div class="row">
+    <a class="btn line" href="https://www.instagram.com/bearscout.studio/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ig"/></svg>@bearscout.studio</a>
+    <a class="btn line" href="mailto:bearscout.studio@gmail.com"><svg class="ic" aria-hidden="true"><use href="#mail"/></svg>bearscout.studio@gmail.com</a>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>More board games</h2>
+ <div class="two">
+  <article class="game">
+   <a class="zoom" href="img/little-forest.jpg" data-pop="photos"><img src="img/little-forest.jpg" loading="lazy" alt="The Little Forest team receiving the third place prize from Sea Thailand"></a>
+   <h3>Little Forest</h3>
+   <p>A game about living off a forest while keeping it alive, made for a contest on sustainable forest conservation. It took 3rd place.</p>
+   <dl><dt>Award</dt><dd>3rd place, “Gift from Dad 3rd” board game design contest, Sea Thailand, 2019</dd><dt>Genre</dt><dd>Competitive, resource management, area control</dd><dt>Team</dt><dd>3 people</dd><dt>My role</dt><dd>Core mechanic, prototype, playtests, UX/UI</dd></dl>
+   <a class="btn" href="https://www.seathailand.com/giftsfromdad/ss3/download3" target="_blank" rel="noopener">Download page</a>
+  </article>
+  <article class="game">
+   <a class="zoom" href="img/the-ring.jpg" data-pop="photos"><img src="img/the-ring.jpg" loading="lazy" alt="Black and white cards from The Ring laid out on a table"></a>
+   <h3>The Ring</h3>
+   <p>A party game that mixes co-op and competition: find a way to survive seven nights. Made in my third year of Computer Animation at UTCC.</p>
+   <dl><dt>Genre</dt><dd>Party, co-op competitive</dd><dt>Team</dt><dd>Solo project</dd></dl>
+  </article>
+ </div>
+</div></section>
+
+<section class="band dark" id="digital"><div class="in">
+ <h2>Digital games</h2>
+ <div class="lead">
+  <a class="zoom" href="img/animal-express.jpg" data-pop="photos"><img src="img/animal-express.jpg" loading="lazy" alt="Animal Express key art: a train running through cherry blossom trees"></a>
+  <div>
+   <h3>Animal Express: Train Tycoon</h3>
+   <p>A cosy idle game by FINIFUGU about running a train full of animals: collect passengers, upgrade cars and finish tasks in short, relaxed sessions.</p>
+   <dl><dt>My role</dt><dd>Unity game developer</dd><dt>Front end</dt><dd>UI and logic, UI animation with Animator and DOTween</dd><dt>Tech design</dt><dd>Spine animation in Unity, particles, custom shaders</dd></dl>
+   <div class="row"><a class="btn" href="https://apps.apple.com/us/app/animal-express-train-game/id6473816393" target="_blank" rel="noopener">App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.FinifuguGames.google.AnimalExpress" target="_blank" rel="noopener">Google Play</a></div>
+  </div>
+ </div>
+ <div class="two" style="margin-top:64px">
+  <article class="game">
+   <a class="pic" href="https://www.youtube.com/watch?v=YRO13O-8w7g" target="_blank" rel="noopener"><img src="img/dash-dash-world.jpg" loading="lazy" alt="Dash Dash World trailer image with two racing karts"><span>Watch the trailer</span></a>
+   <h3>Dash Dash World</h3>
+   <p>A VR kart racing game for Oculus Rift and Quest.</p>
+   <dl><dt>Level design</dt><dd>Tracks and obstacles, prototypes, playtests</dd><dt>UX/UI</dt><dd>UI and HUD, wireframes, in-game events and activities</dd></dl>
+   <a class="btn" href="https://dashdashracing.com/" target="_blank" rel="noopener">Game site</a>
+  </article>
+  <article class="game">
+   <video src="img/survival-chick.mp4" poster="img/survival-chick.jpg" controls muted loop playsinline preload="none" aria-label="Survival Chick gameplay, no sound"></video>
+   <h3>Survival Chick</h3>
+   <p>Two chicks on a floor that keeps falling away. Push the other one into the pit and don’t fall in yourself. Made in my fourth year at UTCC.</p>
+   <dl><dt>Genre</dt><dd>Local multiplayer, competitive</dd><dt>Made in</dt><dd>1 week, solo, Unity, for PC</dd></dl>
+  </article>
+ </div>
+</div></section>
+
+<section class="band art" id="pixel"><div class="in">
+ <h2>Pixel art</h2>
+ <p class="hint">Most of these move. Select any piece to see it large.</p>
+ <div class="set"><h3>Milo</h3><p>Cat portraits, 2026</p></div>
+ <div class="wall five odd" data-set="milo"></div>
+ <div class="set"><h3>Selected pieces</h3><p>2018 to 2025, originals and fan art</p></div>
+ <div class="wall five" data-set="pick"></div>
+ <div class="set"><h3>Zoo-Shi</h3><p>Sushi that turned into animals, from 2021</p></div>
+ <div class="wall ten" data-set="zoo"></div>
+ <div class="set"><h3>Pixel Ball Python</h3><p>One snake, eighteen colour patterns</p></div>
+ <div class="wall nine" data-set="python"></div>
+ <div class="set"><h3>Moustache Club</h3><p>A set of portraits</p></div>
+ <div class="wall seven" data-set="moustache"></div>
+</div></section>
+
+<section class="band" id="about"><div class="in about">
+ <div>
+  <h2>“Let’s try”</h2>
+  <p>I studied Computer Animation at UTCC and have worked on VR, mobile and board games since. I like learning new things and putting them to work quickly.</p>
+  <p>Besides design I have hands-on basics in 3D, 2D, animation, lighting, code, motion graphics and video editing, and I still love making pixel art.</p>
+  <h3>Certificates</h3>
+  <dl class="certs"><dt>2022</dt><dd><a class="cert" href="img/cert-utcc.jpg" data-pop="docs">UTCC Data Analytics Program</a></dd><dt>2019</dt><dd><a class="cert" href="img/cert-ggj.jpg" data-pop="docs">Global Game Jam</a></dd><dt>2019</dt><dd><a class="cert" href="img/cert-silpakorn.jpg" data-pop="docs">ICT Silpakorn Game Jam</a></dd></dl>
+ </div>
+ <div class="sk">
+  <div><h3>Design</h3><ul><li>Game design</li><li>Level design</li><li>Narrative design</li><li>Gamification</li><li>QA testing</li><li>Research and data analysis</li></ul></div>
+  <div><h3>Engines and 3D</h3><ul><li>Unity<small>Intermediate</small></li><li>Unreal 4<small>Basic</small></li><li>Maya<small>Intermediate</small></li><li>Blender<small>New</small></li></ul></div>
+  <div><h3>2D and video</h3><ul><li>Photoshop<small>Intermediate</small></li><li>After Effects<small>Intermediate</small></li><li>Premiere Pro<small>Basic</small></li><li>Agile, Scrum</li></ul></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="in">
+ <h2>Contact</h2>
+ <div class="ways">
+  <div><h3>Panupong</h3>
+   <a href="https://www.linkedin.com/in/panupong-pongsaswat-a210451ab" target="_blank" rel="noopener">LinkedIn: panupong-pongsaswat</a>
+   <a href="https://twitter.com/The_Tale_" target="_blank" rel="noopener">X / Twitter: @The_Tale_</a></div>
+  <div><h3>Bear Scout</h3>
+   <a href="https://www.instagram.com/bearscout.studio/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ig"/></svg>@bearscout.studio</a>
+   <a href="mailto:bearscout.studio@gmail.com"><svg class="ic" aria-hidden="true"><use href="#mail"/></svg>bearscout.studio@gmail.com</a></div>
+ </div>
+ <p class="fine">© 2026 Panupong Pongsaswat. Bear Scout game design and rules © bearscout.studio. Other games, logos and artwork belong to their owners.</p>
+</div></footer>
+
+<dialog id="view" aria-label="Picture viewer"><img class="px" alt=""><p></p><div><button type="button" data-go="-1">Previous</button><button type="button" data-go="0">Close</button><button type="button" data-go="1">Next</button></div></dialog>
+
+<script>
+{
+ /* The GIF is 171 art pixels wide. Tile centres sit on a 15 x 7.5 art-pixel lattice, so the canvas continues the same floor. */
+ const A=171,hero=document.querySelector('.hero'),cv=document.getElementById('floor'),g=cv.getContext('2d'),im=document.getElementById('shrine'),say=document.querySelector('.say');
+ const flip=new Set();let u=1,ox=0,oy=0,last='';
+ const rnd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
+ const at=(a,b)=>[Math.round(ox+21.5+15*a),Math.round(oy+88.2+7.5*b)];
+ const draw=()=>{
+  const h=hero.getBoundingClientRect(),r=im.getBoundingClientRect();
+  u=r.width/A;ox=(r.left-h.left)/u;oy=(r.top-h.top)/u;
+  const fx=ox-Math.floor(ox),fy=oy-Math.floor(oy);ox=Math.floor(ox)+1;oy=Math.floor(oy)+1;
+  cv.width=Math.ceil(h.width/u)+2;cv.height=Math.ceil(h.height/u)+2;
+  cv.style.width=cv.width*u+'px';cv.style.height=cv.height*u+'px';cv.style.left=(fx-1)*u+'px';cv.style.top=(fy-1)*u+'px';
+  g.fillStyle='#c9bfae';
+  let textEnd=0,textRight=0;
+  for(const c of say.children){const q=c.getBoundingClientRect();textEnd=Math.max(textEnd,(q.bottom-h.top)/u);textRight=Math.max(textRight,(q.right-h.left)/u)}
+  const a0=-Math.ceil(ox/15)-3,a1=Math.ceil((cv.width-ox)/15)+1;
+  for(let a=a0;a<=a1;a++)for(let b=-6;b<24;b++){
+   if((a+b)&1)continue;
+   const [x,y]=at(a,b);
+   const edge=x>ox-12&&x<ox+A+12;
+   if(edge&&(b<1||b>6||x>ox+12&&x<ox+A-4))continue;
+   if(x<textRight+14&&y<textEnd+14)continue;
+   const k=rnd(a,b);if(!edge&&(b<0&&k<.5||k<.14))continue;
+   const solid=edge?a===-1&&b===3:(rnd(b+9,a)>.8)!==flip.has(a+','+b);
+   for(let j=-5;j<=5;j++){const w=11-2*Math.abs(j);solid?g.fillRect(x-w,y+j,2*w+1,1):(g.fillRect(x-w,y+j,2,1),g.fillRect(x+w-1,y+j,2,1))}
+  }
+ };
+ const touch=e=>{
+  const h=hero.getBoundingClientRect(),X=(e.clientX-h.left)/u-parseFloat(cv.style.left)/u,Y=(e.clientY-h.top)/u-parseFloat(cv.style.top)/u;
+  const p=(X-ox-21.5)/15,q=(Y-oy-88.2)/7.5,m=Math.round((p+q)/2),n=Math.round((p-q)/2),key=(m+n)+','+(m-n);
+  if(e.type==='pointermove'&&(e.pointerType!=='mouse'||key===last))return;
+  if(e.type==='pointerdown'&&e.pointerType==='mouse')return;
+  last=key;flip.has(key)?flip.delete(key):flip.add(key);draw();
+ };
+ hero.addEventListener('pointermove',touch);hero.addEventListener('pointerdown',touch);
+ const ro=new ResizeObserver(draw);ro.observe(hero);ro.observe(im);
+ document.fonts?.ready.then(draw);
+}
+{
+ /* [file, caption, alt] : caption is shown under the piece, series only show it in the viewer */
+ const two=n=>String(n).padStart(2,'0'),list=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+ const ART={
+  milo:[['milo-3.png','Milo with a fish'],['milo-2.png','Milo in profile'],['milo-1.png','Milo resting'],['milo-5.png','Milo, eyes closed'],['milo-4.png','Milo grooming']],
+  pick:[['decapo.gif','Decapo, 2025'],['moo-deng.gif','Moo Deng'],['floor.png','Floor, Guardians of the Galaxy fan art, 2023'],['floor-process.gif','Floor, step by step'],['shrine.gif','Shrine, Cookie Run: Kingdom fan art, 2021'],
+   ['alhaitham.gif','Alhaitham, Genshin Impact fan art, 2023'],['aether.gif','Aether, Genshin Impact fan art, 2023'],['pochita.gif','Pochita, Chainsaw Man fan art, 2021'],['cleric.png','Camera + Cleric, 2018'],['durian.gif','Durian = Alien, 2021'],
+   ['salion.gif','Salion, “Yes, I’m a lion”, 2021'],['cabbalion.gif','Cabbalion, “Yes, I’m a lion”, 2022'],['cool-cat.gif','Cool Moustache Cat, Moustache Club x Clontest, 2021'],['egg-nerd.gif','Egg Nerd, Moustache Club x Human Become Nothing, 2021'],['eth.gif','ETH, 2021'],
+   ['mora.png','Mora icon, fan art'],['primogem.png','Primogem icon, fan art'],['polychrome.png','Polychrome icon, fan art'],['geo.png','Geo icon'],['wreath.png','Red flower wreath']],
+  zoo:list(30,i=>['zoo-'+two(i)+(i<3?'.png':'.gif'),i<29?'Zoo-Shi #'+two(i):'Zoo-Shi, salmon nigiri with a chopstick']),
+  python:list(18,i=>['python-'+two(i)+'.gif','Pixel Ball Python, pattern '+(i+1)+' of 18']),
+  moustache:list(14,i=>['moustache-'+two(i)+'.png','Moustache Club, portrait '+(i+1)+' of 14'])
+ };
+ const v=document.getElementById('view'),vi=v.querySelector('img'),vp=v.querySelector('p');let cur=[],at=0;
+ const show=(a,i)=>{cur=a;at=(i+a.length)%a.length;const [f,t]=a[at];vi.src=a.photo?f:'img/px/'+f;vi.alt=vp.textContent=t;vi.classList.toggle('grey',a===ART.zoo);v.classList.toggle('photo',!!a.photo);v.classList.toggle('wide',a.photo==='photos'||a.photo==='docs')};
+ for(const k of ['cards','photos','docs']){
+  const L=[...document.querySelectorAll('[data-pop='+k+']')],a=L.map(l=>[l.getAttribute('href'),l.querySelector('img')?.alt||l.textContent+' certificate']);a.photo=k;
+  L.forEach((l,i)=>l.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();show(a,i);v.showModal()}));
+ }
+ for(const w of document.querySelectorAll('.wall')){
+  const a=ART[w.dataset.set],cap=w.dataset.set==='pick';
+  a.forEach(([f,t],i)=>{const b=document.createElement('button'),m=new Image();b.type='button';m.className='px';m.loading='lazy';m.width=m.height=320;m.alt=cap?'':t;m.src='img/px/'+f;b.append(m);
+   if(cap){const c=document.createElement('span');c.textContent=t;b.append(c)}
+   b.onclick=()=>{show(a,i);v.showModal()};w.append(b)});
+ }
+ v.addEventListener('click',e=>{const g=e.target.dataset.go;if(e.target===v||g==='0')v.close();else if(g)show(cur,at+Number(g))});
+ v.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur,at+1);if(e.key==='ArrowLeft')show(cur,at-1)});
+}
+</script>
+</body>
+</html>
