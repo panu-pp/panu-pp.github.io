@@ -17,7 +17,7 @@
    IDEA   the designer's own pixel shrine stands on a tile board that fills the first screen
    PICTURE the shrine GIF, its floor continued by canvas at the same pixel size; tiles flip when touched
    COLOUR rice paper 60, violet ink 30, pillar red 10 and only on things to press; the art brings the rest
-   TYPE   Jersey 15 + Anuphan (Latin and Thai)
+   TYPE   Jersey 15, only at sizes where its 27-step grid lands on whole screen pixels, + Anuphan (Latin and Thai)
    LAYOUT name in the open sky top left, shrine right; on a phone name, then shrine */
 :root{color-scheme:light;--paper:#f5f0e6;--fold:#e9e1d1;--ink:#2b2438;--line:#c9bfae;--red:#c4201d;--soft:#5f566c}
 *{box-sizing:border-box;min-width:0}
@@ -25,9 +25,9 @@ html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Anuphan,system-ui,sans-serif;overflow-x:clip}
 img,video{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:"Jersey 15",Anuphan,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
-h1{font-size:clamp(56px,7.4vw,100px);line-height:.9}
-h2{font-size:clamp(46px,5vw,68px)}
-h3{font-size:36px}
+h1{font-size:108px;line-height:.8889}
+h2{font-size:54px}
+h3{font-size:27px}
 p{margin:0;max-width:62ch}
 a{color:inherit;text-underline-offset:3px}
 a:focus-visible,video:focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -47,7 +47,7 @@ header a{text-decoration:none;display:inline-flex;align-items:center;min-height:
 header nav{display:flex;gap:22px}
 header nav a{white-space:nowrap}
 header nav a:hover{text-decoration:underline}
-.logo{gap:8px;font:400 26px/1 "Jersey 15",sans-serif}
+.logo{gap:8px;font:400 27px/1 "Jersey 15",sans-serif}
 .logo img{width:40px;height:40px}
 
 .hero{position:relative;background:var(--paper);overflow:hidden;padding:0 max(5vw,16px)}
@@ -113,7 +113,7 @@ dd{margin:0}
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px}
 .about>div{display:grid;gap:18px;align-content:start}
 .sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.sk h3{font-size:28px;margin-bottom:8px}
+.sk h3{font-size:27px;margin-bottom:8px}
 .sk ul{list-style:none;margin:0;padding:0;font-size:16px}
 .sk li{padding:5px 0;border-top:2px solid var(--line)}
 .sk small{display:block;font-size:14px;color:var(--soft)}
@@ -121,12 +121,17 @@ dd{margin:0}
 footer{background:var(--ink);color:var(--paper)}
 footer .in{display:grid;gap:28px}
 .ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
-.ways h3{font-size:28px;margin-bottom:6px}
+.ways h3{font-size:27px;margin-bottom:6px}
 .ways a{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;text-decoration:none;overflow-wrap:anywhere}
 .ways a:hover{text-decoration:underline}
 .fine{font-size:14px;max-width:none;border-top:2px solid #ffffff55;padding-top:16px}
 
+@media(max-width:1240px){
+ h1{font-size:81px}
+ .hero .in{grid-template-columns:minmax(0,1fr) minmax(0,46vw)}
+}
 @media(max-width:900px){
+ h1{font-size:54px}
  .hero .in{grid-template-columns:minmax(0,1fr) minmax(0,50vw)}
  .award,.lead{grid-template-columns:minmax(0,1fr)}
  .two{gap:40px 28px}
@@ -152,6 +157,10 @@ footer .in{display:grid;gap:28px}
  .seven button:nth-child(-n+2){grid-column:span 2;grid-row:span 2}
  .wall.ten,.wall.seven{gap:8px}
 }
+/* phones: 2x screens can use steps of 13.5px, 3x screens steps of 9px */
+@media(max-width:640px) and (min-resolution:2dppx){h1{font-size:67.5px}h2{font-size:40.5px}}
+@media(max-width:640px) and (min-resolution:3dppx){h1{font-size:63px}h2{font-size:45px}h3{font-size:27px}}
+@media(max-width:345px){h1{font-size:54px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
