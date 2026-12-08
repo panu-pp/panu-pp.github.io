@@ -161,7 +161,38 @@ footer .in{display:grid;gap:28px}
 @media(max-width:640px) and (min-resolution:2dppx){h1{font-size:67.5px}h2{font-size:40.5px}}
 @media(max-width:640px) and (min-resolution:3dppx){h1{font-size:63px}h2{font-size:45px}h3{font-size:27px}}
 @media(max-width:345px){h1{font-size:54px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* motion: only under html.mo (script sets it); .rv waits off stage, .go plays. Without script everything is simply there */
+button.btn{border:0;-webkit-user-select:none;user-select:none;font:700 17px/1.3 Anuphan,sans-serif;cursor:pointer}
+.hero #fall{pointer-events:none;z-index:1}
+.btn:active{transform:translate(2px,2px)}
+h2 .w{display:inline-block;white-space:nowrap}
+h2 i{display:inline-block;font-style:normal}
+.mo h2.rv i{opacity:0}
+.mo h2.go i{animation:letter .24s steps(1) both;animation-delay:calc(var(--i)*55ms)}
+.mo .wall .rv{opacity:0}
+.mo .wall .go{animation:pop .28s steps(4) both;animation-delay:var(--d,0ms)}
+.mo .wall button:hover img,.mo .logo:hover img{animation:hop .45s steps(1) infinite}
+.cards .zoom{position:relative}
+.back{display:none}
+.mo .cards .rv .back,.mo .cards .go .back{display:block;position:absolute;inset:0;height:100%}
+.mo .cards .rv .zoom{transform:translate(var(--x),var(--y))}
+.mo .cards .rv figcaption{opacity:0}
+.mo .cards .go .zoom{animation:deal .36s steps(9) both;animation-delay:var(--d)}
+.mo .cards .go .back{animation:shut .16s steps(5) both;animation-delay:calc(var(--d) + .5s)}
+.mo .cards .go .face{animation:open .16s steps(5) both;animation-delay:calc(var(--d) + .66s)}
+.mo .cards .go figcaption{animation:show .2s steps(3) both;animation-delay:calc(var(--d) + .8s)}
+.mo .cards .zoom:hover{translate:0 -8px}
+.mo #view[open]{animation:pop .2s steps(4)}
+#mosaic{position:absolute;display:none;image-rendering:pixelated;pointer-events:none}
+@keyframes letter{0%{opacity:0;transform:none}1%{opacity:1;transform:translateY(-12px)}34%{transform:translateY(-6px)}67%{transform:translateY(3px)}100%{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes hop{0%,100%{transform:none}25%{transform:translateY(-4px)}50%{transform:translateY(-8px)}75%{transform:translateY(-4px)}}
+@keyframes deal{from{transform:translate(var(--x),var(--y))}to{transform:none}}
+@keyframes shut{from{transform:none}to{transform:scaleX(0)}}
+@keyframes open{from{transform:scaleX(0)}to{transform:none}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+html:not(.mo){scroll-behavior:auto}
+@media print{.mo .rv,.mo .rv *{opacity:1!important;clip-path:none!important;transform:none!important}.mo .back{display:none!important}}
 </style>
 </head>
 <body>
@@ -176,11 +207,11 @@ footer .in{display:grid;gap:28px}
 </div></header>
 
 <main id="top">
-<section class="hero"><canvas id="floor" aria-hidden="true"></canvas><div class="in">
+<section class="hero"><canvas id="floor" aria-hidden="true"></canvas><canvas id="fall" aria-hidden="true"></canvas><div class="in">
  <div class="say">
   <h1>Panupong Pongsaswat</h1>
   <p>Game designer and pixel artist. I make board games, build games in Unity, and draw pixels as “The Tale”.</p>
-  <div class="row"><a class="btn" href="#board">See the games</a></div>
+  <div class="row"><a class="btn" href="#board">See the games</a><button class="btn line" id="motion" type="button" aria-pressed="false">Motion: off</button></div>
  </div>
  <img id="shrine" class="px" src="img/px-shrine-hero.gif" width="500" height="500" alt="Animated pixel art of a shrine with red pillars, a turquoise roof and a swing, standing on an isometric tile floor">
 </div></section>
@@ -302,13 +333,13 @@ footer .in{display:grid;gap:28px}
  <p class="fine">© 2026 Panupong Pongsaswat. Bear Scout game design and rules © bearscout.studio. Other games, logos and artwork belong to their owners.</p>
 </div></footer>
 
-<dialog id="view" aria-label="Picture viewer"><img class="px" alt=""><p></p><div><button type="button" data-go="-1">Previous</button><button type="button" data-go="0">Close</button><button type="button" data-go="1">Next</button></div></dialog>
+<dialog id="view" aria-label="Picture viewer"><img class="px" alt=""><canvas id="mosaic" aria-hidden="true"></canvas><p></p><div><button type="button" data-go="-1">Previous</button><button type="button" data-go="0">Close</button><button type="button" data-go="1">Next</button></div></dialog>
 
 <script>
 {
  /* The GIF is 171 art pixels wide. Tile centres sit on a 15 x 7.5 art-pixel lattice, so the canvas continues the same floor. */
  const A=171,hero=document.querySelector('.hero'),cv=document.getElementById('floor'),g=cv.getContext('2d'),im=document.getElementById('shrine'),say=document.querySelector('.say');
- const flip=new Set();let u=1,ox=0,oy=0,last='';
+ const flip=new Set(),waves=[];let free=[0,0],u=1,ox=0,oy=0,last='';
  const rnd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
  const at=(a,b)=>[Math.round(ox+21.5+15*a),Math.round(oy+88.2+7.5*b)];
  const draw=()=>{
@@ -320,6 +351,8 @@ footer .in{display:grid;gap:28px}
   g.fillStyle='#c9bfae';
   let textEnd=0,textRight=0;
   for(const c of say.children){const q=c.getBoundingClientRect();textEnd=Math.max(textEnd,(q.bottom-h.top)/u);textRight=Math.max(textRight,(q.right-h.left)/u)}
+  free=[textRight,textEnd];
+  const now=performance.now();
   const a0=-Math.ceil(ox/15)-3,a1=Math.ceil((cv.width-ox)/15)+1;
   for(let a=a0;a<=a1;a++)for(let b=-6;b<24;b++){
    if((a+b)&1)continue;
@@ -329,7 +362,9 @@ footer .in{display:grid;gap:28px}
    if(x<textRight+14&&y<textEnd+14)continue;
    const k=rnd(a,b);if(!edge&&(b<0&&k<.5||k<.14))continue;
    const solid=edge?a===-1&&b===3:(rnd(b+9,a)>.8)!==flip.has(a+','+b);
-   for(let j=-5;j<=5;j++){const w=11-2*Math.abs(j);solid?g.fillRect(x-w,y+j,2*w+1,1):(g.fillRect(x-w,y+j,2,1),g.fillRect(x+w-1,y+j,2,1))}
+   const hot=!edge&&waves.some(w=>Math.abs((Math.abs(a-w.a)+Math.abs(b-w.b))/2-(now-w.t)/85)<.6);
+   g.fillStyle=hot?'#c4201d':'#c9bfae';
+   for(let j=-5;j<=5;j++){const w=11-2*Math.abs(j);solid||hot?g.fillRect(x-w,y+j,2*w+1,1):(g.fillRect(x-w,y+j,2,1),g.fillRect(x+w-1,y+j,2,1))}
   }
  };
  const touch=e=>{
@@ -339,9 +374,32 @@ footer .in{display:grid;gap:28px}
   if(e.type==='pointerdown'&&e.pointerType==='mouse')return;
   last=key;flip.has(key)?flip.delete(key):flip.add(key);draw();
  };
+ const ripple=(a,b)=>{if(document.documentElement.classList.contains('mo')&&waves.length<4)waves.push({a,b,t:performance.now()})};
+ hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const [a,b]=last.split(',').map(Number);if(last)ripple(a,b)});
  hero.addEventListener('pointermove',touch);hero.addEventListener('pointerdown',touch);
  const ro=new ResizeObserver(draw);ro.observe(hero);ro.observe(im);
  document.fonts?.ready.then(draw);
+
+ /* petals fall on the same art-pixel grid, ten steps a second, only while the first screen is visible */
+ const fc=document.getElementById('fall'),p=fc.getContext('2d'),P=[],SH=[[[1,0,3],[0,1,3]],[[0,0,3],[1,1,1]],[[0,0,1]],[[2,0,3],[1,1,4],[0,2,3]]];
+ let seen=true,tick=0;
+ const eye=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting});eye.observe(hero);
+ const petals=()=>{
+  if(fc.width!==cv.width||fc.height!==cv.height){fc.width=cv.width;fc.height=cv.height}
+  for(const k of ['left','top','width','height'])fc.style[k]=cv.style[k];
+  const W=fc.width,H=fc.height,n=Math.min(26,Math.round(W/13));
+  while(P.length<n)P.push({x:Math.random()*W*1.3,y:Math.random()*H,v:.6+Math.random()*.8,s:P.length%4,w:Math.random()*6});
+  p.clearRect(0,0,W,H);p.fillStyle='#c4201d';
+  for(const q of P){q.y+=q.v;q.x-=.5+Math.sin((q.y+q.w)/7)*.6;if(q.y>H||q.x<-6){q.y=-4;q.x=Math.random()*W*1.3}
+   if(q.x<free[0]+4&&q.y<free[1]+4)continue;
+   for(const [x,y,w] of SH[q.s])p.fillRect(Math.round(q.x)+x,Math.round(q.y)+y,w,1)}
+ };
+ const step=t=>{requestAnimationFrame(step);if(t-tick<100)return;tick=t;
+  if(!document.documentElement.classList.contains('mo')){if(P.length){P.length=0;p.clearRect(0,0,fc.width,fc.height)}if(waves.length){waves.length=0;draw()}return}
+  if(!seen)return;petals();
+  if(waves.length){while(waves.length&&performance.now()-waves[0].t>2600)waves.shift();draw()}};
+ requestAnimationFrame(step);
+ addEventListener('motion-on',()=>ripple(4,4));
 }
 {
  /* [file, caption, alt] : caption is shown under the piece, series only show it in the viewer */
@@ -358,6 +416,16 @@ footer .in{display:grid;gap:28px}
  };
  const v=document.getElementById('view'),vi=v.querySelector('img'),vp=v.querySelector('p');let cur=[],at=0;
  const show=(a,i)=>{cur=a;at=(i+a.length)%a.length;const [f,t]=a[at];vi.src=a.photo?f:'img/px/'+f;vi.alt=vp.textContent=t;vi.classList.toggle('grey',a===ART.zoo);v.classList.toggle('photo',!!a.photo);v.classList.toggle('wide',a.photo==='photos'||a.photo==='docs')};
+ const mc=document.getElementById('mosaic'),mx=mc.getContext('2d');let run=0;
+ const sharp=()=>{run++;mc.style.display='none';vi.style.opacity=''};
+ vi.addEventListener('error',sharp);v.addEventListener('close',sharp);
+ vi.addEventListener('load',()=>{
+  sharp();if(!document.documentElement.classList.contains('mo')||!v.open)return;
+  const id=run,nw=vi.naturalWidth,nh=vi.naturalHeight,k=Math.min(vi.clientWidth/nw,vi.clientHeight/nh),w=nw*k,h=nh*k;
+  Object.assign(mc.style,{display:'block',width:w+'px',height:h+'px',left:vi.offsetLeft+(vi.clientWidth-w)/2+'px',top:vi.offsetTop+(vi.clientHeight-h)/2+'px'});vi.style.opacity=0;
+  [6,12,24,48].forEach((n,i)=>setTimeout(()=>{if(id!==run)return;mc.width=n;mc.height=Math.max(1,Math.round(n*nh/nw));mx.drawImage(vi,0,0,mc.width,mc.height)},i*70));
+  setTimeout(()=>{if(id===run)sharp()},290);
+ });
  for(const k of ['cards','photos','docs']){
   const L=[...document.querySelectorAll('[data-pop='+k+']')],a=L.map(l=>[l.getAttribute('href'),l.querySelector('img')?.alt||l.textContent+' certificate']);a.photo=k;
   L.forEach((l,i)=>l.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();show(a,i);v.showModal()}));
@@ -370,6 +438,35 @@ footer .in{display:grid;gap:28px}
  }
  v.addEventListener('click',e=>{const g=e.target.dataset.go;if(e.target===v||g==='0')v.close();else if(g)show(cur,at+Number(g))});
  v.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur,at+1);if(e.key==='ArrowLeft')show(cur,at-1)});
+}
+{
+ /* motion switch: the visitor's choice wins, otherwise the system's reduced-motion setting */
+ const root=document.documentElement,b=document.getElementById('motion');let on=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ try{const m=localStorage.getItem('motion');if(m)on=m==='on'}catch(e){}
+ /* titles: one box per letter, grouped by word so lines break normally; screen readers get the whole title */
+ for(const h of document.querySelectorAll('h2')){
+  const t=h.textContent;let n=0;h.textContent='';const all=document.createElement('span');all.setAttribute('aria-hidden','true');h.setAttribute('aria-label',t);
+  t.split(' ').forEach((w,k)=>{if(k){all.append(' ');n++}const b=document.createElement('span');b.className='w';for(const c of w){const i=document.createElement('i');i.textContent=c;i.style.setProperty('--i',n++);b.append(i)}all.append(b)});
+  h.append(all);
+ }
+ const figs=[...document.querySelectorAll('.cards figure')];
+ for(const f of figs){const z=f.querySelector('.zoom'),m=z.querySelector('img'),k=new Image();m.classList.add('face');if(f!==figs[0]){k.src='img/bs-cover.jpg';k.alt='';k.className='back';z.append(k)}}
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);
+   for(const t of e.target.matches('.cards')?figs:[e.target]){t.classList.remove('rv');t.classList.add('go')}}},{threshold:.15});
+ const arm=()=>{
+  const low=e=>e.getBoundingClientRect().top>innerHeight;
+  for(const h of document.querySelectorAll('h2'))if(low(h)){h.classList.add('rv');io.observe(h)}
+  for(const w of document.querySelectorAll('.wall')){const n=getComputedStyle(w).gridTemplateColumns.split(' ').length;[...w.children].forEach((c,i)=>{if(low(c)){c.style.setProperty('--d',i%n*35+'ms');c.classList.add('rv');io.observe(c)}})}
+  const box=document.querySelector('.cards');
+  if(low(box)){figs.forEach((f,i)=>{f.style.setProperty('--x',figs[0].offsetLeft-f.offsetLeft+'px');f.style.setProperty('--y',figs[0].offsetTop-f.offsetTop+'px');f.style.setProperty('--d',i*130+'ms');if(i)f.classList.add('rv')});io.observe(box)}
+ };
+ const set=()=>{
+  io.disconnect();for(const e of document.querySelectorAll('.rv,.go'))e.classList.remove('rv','go');
+  root.classList.toggle('mo',on);b.textContent='Motion: '+(on?'on':'off');b.setAttribute('aria-pressed',on);
+  if(on){arm();setTimeout(()=>dispatchEvent(new Event('motion-on')),300)}
+ };
+ b.addEventListener('click',()=>{on=!on;try{localStorage.setItem('motion',on?'on':'off')}catch(e){}set()});
+ set();
 }
 </script>
 </body>
